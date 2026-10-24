@@ -62,7 +62,7 @@ async signup(data: SignupRequest): Promise<AuthResponse> {
     // save family-scoped token
     await storage.setToken(res.data.token);
     await storage.setFamilyId(familyId);
-    await storage.setMemberId(res.data.member_id);
+  
     return res.data;
   },
 

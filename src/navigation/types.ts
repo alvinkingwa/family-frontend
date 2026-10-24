@@ -24,6 +24,7 @@ export type AppTabParamList = {
   Tree: undefined;
   Members: undefined;
   Profile: undefined;
+  JoinRequests: undefined;
 };
 
 // nested screens inside tabs

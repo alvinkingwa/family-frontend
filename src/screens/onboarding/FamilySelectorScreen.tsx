@@ -43,20 +43,24 @@ export default function FamilySelectorScreen({ navigation }: Props) {
     fetchFamilies();
   }, []);
 
-  const onSelectFamily = async (family: FamilyWithMember) => {
-    try {
-      setSelecting(family.family_id);
-      const res = await authService.selectFamily(family.family_id);
-      await setCurrentFamily({
-        ...family,
-        member_id: res.member_id ?? family.member_id,
-        is_admin: res.is_admin ?? family.is_admin,
-        member_type: res.member_type ?? family.member_type,
-      });
-    } catch (err) {
-      setSelecting(null);
-    }
-  };
+const onSelectFamily = async (family: FamilyWithMember) => {
+  try {
+    setSelecting(family.family_id);
+    const res = await authService.selectFamily(family.family_id);
+    console.log("selectFamily response:", res);
+    await setCurrentFamily({
+      ...family,
+      member_id: res.member_id ?? family.member_id,
+      is_admin: res.is_admin ?? family.is_admin,
+      member_type: res.member_type ?? family.member_type,
+    });
+    console.log("currentFamily set");
+  } catch (err) {
+    console.log("selectFamily failed:", err);
+  } finally {
+    setSelecting(null);
+  }
+};
 
   if (loading) return <LoadingSpinner fullScreen message="Loading families..." />;
 

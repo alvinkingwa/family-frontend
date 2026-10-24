@@ -5,6 +5,7 @@ import HomeScreen from "../screens/home/HomeScreen";
 import FamilyTreeScreen from "../screens/tree/FamilyTreeScreen";
 import MembersListScreen from "../screens/members/MembersListScreen";
 import MyProfileScreen from "../screens/profile/MyProfileScreen";
+import JoinRequestsScreen from "../screens/admin/JoinRequestsScreen";
 import { Ionicons } from "@expo/vector-icons";
 
 
@@ -47,6 +48,11 @@ export default function AppNavigator() {
       <Tab.Screen name="Tree" component={FamilyTreeScreen} />
       <Tab.Screen name="Members" component={MembersListScreen} />
       <Tab.Screen name="Profile" component={MyProfileScreen} />
+      <Tab.Screen
+  name="JoinRequests"
+  component={JoinRequestsScreen}
+  options={{ tabBarButton: () => null }}
+/>
     </Tab.Navigator>
   );
 }

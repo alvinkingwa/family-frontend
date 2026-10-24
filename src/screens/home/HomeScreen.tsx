@@ -18,6 +18,9 @@ export default function HomeScreen() {
   const { profile } = useAuthStore();
   const { currentFamily, isAdmin } = useFamilyStore();
   const { tree, setTree, isLoading, setLoading } = useTreeStore();
+  const navigation = useNavigation<any>();
+
+  
 
   const fetchTree = async () => {
     try {
@@ -120,11 +123,13 @@ export default function HomeScreen() {
                   primary
                 />
               )}
-              <QuickAction
-                label="View tree"
-                emoji="🌳"
-                onPress={() => {}}
-              />
+          <QuickAction
+  label="View tree"
+  emoji="🌳"
+  onPress={() => {
+    navigation.navigate("Tree");
+  }}
+/>
               {!isAdmin && (
                 <QuickAction
                   label="Join household"
@@ -141,9 +146,9 @@ export default function HomeScreen() {
               <Text className="text-text-primary text-base font-medium">
                 Members
               </Text>
-              <TouchableOpacity>
-                <Text className="text-primary text-sm">See all</Text>
-              </TouchableOpacity>
+             <TouchableOpacity onPress={() => navigation.navigate("Members")}>
+  <Text className="text-primary text-sm">See all</Text>
+</TouchableOpacity>
             </View>
 
             {isLoading ? (
@@ -179,7 +184,7 @@ export default function HomeScreen() {
                   label="Manage join requests"
                   description="Review household join requests"
                   emoji="📋"
-                  onPress={() => {}}
+                  onPress={() => navigation.navigate("JoinRequests")}
                 />
                 <AdminAction
                   label="Ghost members"
