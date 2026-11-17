@@ -6,9 +6,9 @@ import FamilyTreeScreen from "../screens/tree/FamilyTreeScreen";
 import MembersListScreen from "../screens/members/MembersListScreen";
 import MyProfileScreen from "../screens/profile/MyProfileScreen";
 import JoinRequestsScreen from "../screens/admin/JoinRequestsScreen";
+import GhostMembersScreen from "../screens/admin/GhostMembersScreen";
+import FamilySettingsScreen from "../screens/admin/FamilySettingsScreen";
 import { Ionicons } from "@expo/vector-icons";
-
-
 
 const Tab = createBottomTabNavigator<AppTabParamList>();
 
@@ -35,11 +35,7 @@ export default function AppNavigator() {
             Profile: focused ? "person" : "person-outline",
           };
           return (
-            <Ionicons
-              name={icons[route.name] as any}
-              size={22}
-              color={color}
-            />
+            <Ionicons name={icons[route.name] as any} size={22} color={color} />
           );
         },
       })}
@@ -49,10 +45,20 @@ export default function AppNavigator() {
       <Tab.Screen name="Members" component={MembersListScreen} />
       <Tab.Screen name="Profile" component={MyProfileScreen} />
       <Tab.Screen
-  name="JoinRequests"
-  component={JoinRequestsScreen}
-  options={{ tabBarButton: () => null }}
-/>
+        name="JoinRequests"
+        component={JoinRequestsScreen}
+        options={{ tabBarButton: () => null }}
+      />
+      <Tab.Screen
+        name="GhostMembers"
+        component={GhostMembersScreen}
+        options={{ tabBarButton: () => null }}
+      />
+      <Tab.Screen
+        name="FamilySettings"
+        component={FamilySettingsScreen}
+        options={{ tabBarButton: () => null }}
+      />
     </Tab.Navigator>
   );
 }

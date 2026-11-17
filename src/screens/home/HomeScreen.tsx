@@ -190,13 +190,13 @@ export default function HomeScreen() {
                   label="Ghost members"
                   description="Add historical ancestors to the tree"
                   emoji="👻"
-                  onPress={() => {}}
+                  onPress={() => navigation.navigate("GhostMembers")}
                 />
                 <AdminAction
                   label="Family settings"
                   description="Age threshold, feature flags"
                   emoji="⚙️"
-                  onPress={() => {}}
+                  onPress={() => navigation.navigate("FamilySettings")} 
                 />
               </View>
             </View>
