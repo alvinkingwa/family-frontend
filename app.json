@@ -27,7 +27,8 @@
       "expo-secure-store",
       "expo-web-browser",
       "expo-splash-screen",
-      "@react-native-google-signin/google-signin"
+      "@react-native-google-signin/google-signin",
+      "expo-status-bar"
     ]
   }
 }
