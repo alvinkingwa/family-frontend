@@ -16,6 +16,17 @@ import { SignupFormData,signupSchema } from "../../utils";
 import { authService } from "../../services";
 import { useAuthStore } from "../../store";
 import { Button,Input,ErrorMessage } from "../../components/common";
+import {
+  GoogleSignin,
+  isSuccessResponse,
+} from "@react-native-google-signin/google-signin";
+
+GoogleSignin.configure({
+  webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
+});
+
+
+console.log("WEB ID:", process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID); // TEMP: remove after checking
 
 type Props = NativeStackScreenProps<AuthStackParamList, "Signup">;
 
@@ -32,6 +43,24 @@ export default function SignupScreen({ navigation }: Props) {
     resolver: zodResolver(signupSchema),
     defaultValues: { email: "", password: "" },
   });
+
+const onGooglePress = async () => {
+  try {
+    setLoading(true);
+    setError("");
+    await GoogleSignin.hasPlayServices();
+    const result = await GoogleSignin.signIn();
+    if (!isSuccessResponse(result)) return; 
+    const idToken = result.data.idToken;
+    if (!idToken) throw new Error("No ID token returned from Google");
+    const res = await authService.googleMobileLogin(idToken);
+    await setAuthResponse(res);
+  } catch (err: any) {
+    setError(err.message ?? "Google sign-up failed. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+};
 
   const onSubmit = async (data: SignupFormData) => {
     try {
@@ -143,7 +172,7 @@ export default function SignupScreen({ navigation }: Props) {
           {/* google sign up */}
           <Button
             title="Continue with Google"
-            onPress={() => {}}
+            onPress={onGooglePress}
             variant="outline"
           />
 

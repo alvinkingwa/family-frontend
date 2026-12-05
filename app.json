@@ -29,6 +29,11 @@
       "expo-splash-screen",
       "@react-native-google-signin/google-signin",
       "expo-status-bar"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "42d1230b-5ba5-4bc2-b863-fddb637e3417"
+      }
+    }
   }
 }

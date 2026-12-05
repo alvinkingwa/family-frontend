@@ -12,10 +12,11 @@ import { useState } from "react";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import { AuthStackParamList } from "@/navigation/types";
-import { loginSchema,LoginFormData } from "../../utils";
+import { loginSchema, LoginFormData } from "../../utils";
 import { authService } from "../../services";
 import { useAuthStore } from "../../store";
-import { Button,Input,ErrorMessage } from "../../components/common";
+import { Button, Input, ErrorMessage } from "../../components/common";
+
 
 type Props = NativeStackScreenProps<AuthStackParamList, "Login">;
 
@@ -32,6 +33,39 @@ export default function LoginScreen({ navigation }: Props) {
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
+
+  const onGooglePress = async () => {
+    try {
+      setLoading(true);
+      setError("");
+      // CHANGED: lazy-load the library so Expo Go doesn't crash at import time
+      const {
+        GoogleSignin,
+        isSuccessResponse,
+      } = require("@react-native-google-signin/google-signin");
+      // CHANGED: configure moved here from module level
+      GoogleSignin.configure({
+        webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
+      });
+      await GoogleSignin.hasPlayServices();
+      const result = await GoogleSignin.signIn();
+      if (!isSuccessResponse(result)) return; // user cancelled
+      const idToken = result.data.idToken;
+      if (!idToken) throw new Error("No ID token returned from Google");
+      const res = await authService.googleMobileLogin(idToken);
+      await setAuthResponse(res);
+    } catch (err: any) {
+      // CHANGED: clearer message when the native module is missing (Expo Go)
+      const missingNative = String(err?.message ?? "").includes("RNGoogleSignin");
+      setError(
+        missingNative
+          ? "Google sign-in needs a development build and does not work in Expo Go."
+          : err.message ?? "Google sign-in failed. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const onSubmit = async (data: LoginFormData) => {
     try {
@@ -57,7 +91,6 @@ export default function LoginScreen({ navigation }: Props) {
         keyboardShouldPersistTaps="handled"
       >
         <View className="flex-1 px-6 pt-16 pb-8">
-
           {/* header */}
           <View className="mb-10">
             <View className="w-14 h-14 rounded-2xl bg-primary items-center justify-center mb-6">
@@ -136,7 +169,7 @@ export default function LoginScreen({ navigation }: Props) {
           {/* google sign in */}
           <Button
             title="Continue with Google"
-            onPress={() => {}}
+            onPress={onGooglePress}
             variant="outline"
           />
 
@@ -146,12 +179,9 @@ export default function LoginScreen({ navigation }: Props) {
               Don't have an account?{" "}
             </Text>
             <TouchableOpacity onPress={() => navigation.navigate("Signup")}>
-              <Text className="text-primary text-sm font-medium">
-                Sign up
-              </Text>
+              <Text className="text-primary text-sm font-medium">Sign up</Text>
             </TouchableOpacity>
           </View>
-
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
